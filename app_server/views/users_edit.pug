@@ -1,0 +1,57 @@
+extends layout
+
+block content
+  .container.py-4
+    h1.mb-4 Editar Usuario
+
+    nav.mb-4
+      a.btn.btn-light.me-2(href='/') Inicio
+      a.btn.btn-warning.me-2(href='/users_add') Añadir Usuarios
+      a.btn.btn-info.me-2(href='/users_update') Buscar Usuario
+      a.btn.btn-secondary(href='/users_update') Volver
+
+    if mensaje
+      .alert.alert-info= mensaje
+
+    .card
+      .card-body
+        h4.text-dark Datos del usuario
+        form(method='post', action=`/users_update/${user._id}`)
+          .mb-3
+            label.form-label.text-dark Nombre
+            input.form-control(type='text', name='nombre', value=user.nombre, required)
+
+          .mb-3
+            label.form-label.text-dark Apellido
+            input.form-control(type='text', name='apellido', value=user.apellido, required)
+
+          .mb-3
+            label.form-label.text-dark Identificación
+            input.form-control(type='number', name='identificacion', value=user.identificacion, required)
+
+          .mb-3
+            label.form-label.text-dark Dirección
+            input.form-control(type='text', name='direccion', value=user.direccion || '')
+
+          .mb-3
+            label.form-label.text-dark Teléfono
+            input.form-control(type='number', name='telefono', value=user.telefono || '')
+
+          .mb-3
+            label.form-label.text-dark Edad
+            input.form-control(type='number', name='edad', min='1', max='120', value=user.edad || '')
+
+          .mb-3
+            label.form-label.text-dark Tipo de materias
+            select.form-select(name='tipo', required)
+              option(value='Presencial', selected=(user.materias && user.materias.tipo === 'Presencial')) Presencial
+              option(value='Virtual', selected=(user.materias && user.materias.tipo === 'Virtual')) Virtual
+
+          .mb-3
+            label.form-label.text-dark Materias
+            - const materias = user.materias && user.materias.nombres ? user.materias.nombres : []
+            input.form-control.mb-2(type='text', name='nombres', value=materias[0] || '')
+            input.form-control.mb-2(type='text', name='nombres', value=materias[1] || '')
+            input.form-control(type='text', name='nombres', value=materias[2] || '')
+
+          button.btn.btn-success(type='submit') Actualizar Usuario

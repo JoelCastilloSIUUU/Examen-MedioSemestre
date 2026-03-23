@@ -1,0 +1,52 @@
+extends layout
+
+block content
+  .container.py-4
+    h1.mb-4 Añadir Usuario
+
+    nav.mb-4
+      a.btn.btn-light.me-2(href='/') Inicio
+      a.btn.btn-warning.me-2(href='/users_add') Añadir Usuarios
+      a.btn.btn-info(href='/users_update') Modificar Usuarios
+
+    if mensaje
+      .alert.alert-success= mensaje
+
+    form(method='post', action='/users_add')
+      .mb-3
+        label.form-label Nombre
+        input.form-control(type='text', name='nombre', required)
+
+      .mb-3
+        label.form-label Apellido
+        input.form-control(type='text', name='apellido', required)
+
+      .mb-3
+        label.form-label Identificación
+        input.form-control(type='number', name='identificacion', required)
+
+      .mb-3
+        label.form-label Dirección
+        input.form-control(type='text', name='direccion')
+
+      .mb-3
+        label.form-label Teléfono
+        input.form-control(type='number', name='telefono')
+
+      .mb-3
+        label.form-label Edad
+        input.form-control(type='number', name='edad', min='1', max='120')
+
+      .mb-3
+        label.form-label Tipo de materias
+        select.form-select(name='tipo', required)
+          option(value='Presencial') Presencial
+          option(value='Virtual') Virtual
+
+      .mb-3
+        label.form-label Materias
+        input.form-control.mb-2(type='text', name='nombres')
+        input.form-control.mb-2(type='text', name='nombres')
+        input.form-control(type='text', name='nombres')
+
+      button.btn.btn-success(type='submit') Guardar Usuario
